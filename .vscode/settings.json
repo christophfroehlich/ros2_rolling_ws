@@ -95,7 +95,12 @@
     "sample_trajectory": "cpp",
     "core": "cpp",
     "cassert": "cpp",
-    "slist": "cpp"
+    "slist": "cpp",
+    "expected": "cpp",
+    "format": "cpp",
+    "span": "cpp",
+    "stdfloat": "cpp",
+    "specialfunctions": "cpp"
   },
   "python.analysis.extraPaths": [
     "/opt/ros/rolling/lib/python3.10/site-packages/"
@@ -109,8 +114,11 @@
   "python.formatting.autopep8Args": [
     "--max-line-length=100"
   ],
-  "C_Cpp.default.intelliSenseMode": "linux-gcc-x64",
-  "C_Cpp.formatting": "default",
+  "C_Cpp.intelliSenseEngine": "default",
+  "C_Cpp.formatting": "disabled",
+  "C_Cpp.errorSquiggles": "enabled",
+  "C_Cpp.default.compileCommands": "${workspaceFolder}/build/compile_commands.json",
+  "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
   // if compiled from source, it isn't installed under /upt/ros/rolling
   "uncrustify.configPath.linux": "/opt/ros/rolling/lib/python3.10/site-packages/ament_uncrustify/configuration/ament_code_style.cfg",
   "[cpp]": {
@@ -182,8 +190,18 @@
     "node_modules",
     "log",
     "build",
-    "install"
+    "install",
+    ".venv",
+    ".pytest_cache",
+    ".cache"
   ],
   "git.repositoryScanMaxDepth": 3,
-  "cmake.sourceDirectory": "/workspaces/ros2_rolling_ws/build/controller_manager_msgs/controller_manager_msgs__py"
+  "cmake.sourceDirectory": "/workspaces/ros2_rolling_ws/build/controller_manager_msgs/controller_manager_msgs__py",
+  "github.copilot.chat.codeGeneration.useInstructionFiles": true,
+  "python-envs.defaultEnvManager": "ms-python.python:system",
+  "chat.tools.terminal.autoApprove": {
+    "./hadolint-Linux-x86_64": true,
+    "colcon": true,
+    "generate_parameter_library_markdown": true
+  }
 }

@@ -37,9 +37,17 @@ repositories:
     version: master
   generate_parameter_library:
     type: git
-    url: https://github.com/PickNikRobotics/generate_parameter_library.git
+    url: https://github.com/ros-tooling/generate_parameter_library.git
     version: main
   topic_based_hardware_interfaces:
     type: git
     url: https://github.com/ros-controls/topic_based_hardware_interfaces.git
+    version: main
+  RSL:
+    type: git
+    url: https://github.com/PickNikRobotics/RSL.git
+    version: main
+  cpp_polyfills:
+    type: git
+    url: https://github.com/PickNikRobotics/cpp_polyfills.git
     version: main

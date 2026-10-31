@@ -10,6 +10,7 @@ RUN \
   apt-get update -y -qq && \
   apt-get -y install --no-install-recommends \
   clang clang-format \
+  git-lfs \
   libdw-dev \ 
   libelf-dev \ 
   liburdfdom-tools \
@@ -24,6 +25,7 @@ RUN \
   python3-ros-buildfarm \
   ros2-testing-apt-source \
   && \
+  git lfs install --system && \
   : "remove cache" && \
   rm -rf /var/lib/apt/lists/*
 
@@ -60,12 +62,9 @@ RUN \
   ros-$ROS_DISTRO-rqt-runtime-monitor \
   ros-$ROS_DISTRO-rqt-service-caller \
   ros-$ROS_DISTRO-rqt-srv \
-  ros-$ROS_DISTRO-rsl \
   ros-$ROS_DISTRO-rviz2 \
   ros-$ROS_DISTRO-sdformat-urdf \
-  ros-$ROS_DISTRO-tcb-span \
   ros-$ROS_DISTRO-test-msgs \
-  ros-$ROS_DISTRO-tl-expected \
   ros-$ROS_DISTRO-ur-client-library \
   ros-$ROS_DISTRO-ur-msgs \
   ros-$ROS_DISTRO-xacro \
@@ -100,14 +99,19 @@ RUN \
   && rm -rf /var/lib/apt/lists/*
 
 # install PowerShell (pwsh)
+# packages.microsoft.com has no powershell package for ubuntu 26.04 -> use the release tarball
+ARG PWSH_VERSION=7.5.4
 RUN \
   apt-get update -y -qq \
-  && apt-get -y install --no-install-recommends wget gpg \
-  && wget -q https://packages.microsoft.com/config/ubuntu/24.04/packages-microsoft-prod.deb -O /tmp/packages-microsoft-prod.deb \
-  && dpkg -i /tmp/packages-microsoft-prod.deb \
-  && apt-get update -y -qq \
-  && apt-get -y install --no-install-recommends powershell \
-  && rm -f /tmp/packages-microsoft-prod.deb \
+  && apt-get -y install --no-install-recommends curl ca-certificates libicu-dev \
+  && ARCH=$(dpkg --print-architecture | sed 's/amd64/x64/') \
+  && curl -fsSL --retry 5 --connect-timeout 30 -o /tmp/powershell.tar.gz \
+  https://github.com/PowerShell/PowerShell/releases/download/v${PWSH_VERSION}/powershell-${PWSH_VERSION}-linux-${ARCH}.tar.gz \
+  && mkdir -p /opt/microsoft/powershell/7 \
+  && tar -xzf /tmp/powershell.tar.gz -C /opt/microsoft/powershell/7 \
+  && chmod +x /opt/microsoft/powershell/7/pwsh \
+  && ln -sf /opt/microsoft/powershell/7/pwsh /usr/bin/pwsh \
+  && rm -f /tmp/powershell.tar.gz \
   # Clean ups
   && rm -rf /var/lib/apt/lists/*
 
@@ -132,4 +136,3 @@ RUN if id "ubuntu" &>/dev/null; then \
 
 # Switch back to dialog for any ad-hoc use of apt-get
 ENV DEBIAN_FRONTEND=dialog
-

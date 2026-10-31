@@ -27,20 +27,15 @@ touch control.ros.org/COLCON_IGNORE
 # pip3 install typeguard==4.0.0
 (cd src/generate_parameter_library/generate_parameter_library_py/ && python3 -m pip install .)
 # install other dependencies
-PIP_BREAK_SYSTEM_PACKAGES=1 rosdep install -riy --from-paths src
+PIP_BREAK_SYSTEM_PACKAGES=1 rosdep install -riys --from-paths src
 # if the repo is cloned from windows
 # git config --global --add safe.directory /workspaces/ros2_rolling_ws
-# install pre-commit hooks
-(cd src/ros2_controllers && pre-commit install)
-(cd src/ros2_control && pre-commit install)
-(cd src/ros2_control_demos && pre-commit install)
-(cd src/realtime_tools && pre-commit install)
-(cd src/kinematics_interface && pre-commit install)
-(cd src/gz_ros2_control && pre-commit install)
-(cd src/control_toolbox && pre-commit install)
-(cd src/control_msgs && pre-commit install)
-(cd ros2_control_ci && pre-commit install)
-(cd control.ros.org && pre-commit install)
+# install pre-commit hooks in each package
+for dir in . src/*/; do
+  if [ -f "$dir/.pre-commit-config.yaml" ]; then
+    (cd "$dir" && pre-commit install)
+  fi
+done
 # update global git settings
 echo "*.pyc" >> ~/.gitignore
 echo "*__pycache__*" >> ~/.gitignore
@@ -62,3 +57,6 @@ echo "alias gitprune='git fetch --prune fork && git fetch --prune origin && git 
 echo "source /opt/ros/rolling/setup.bash" >> ~/.bashrc
 echo "export AMENT_CPPCHECK_ALLOW_SLOW_VERSIONS=true" >> ~/.bashrc
 echo "alias openlog='code log/latest_test/*/stdout_stderr.log'" >> ~/.bashrc
+# add some aliases for colcon commands
+echo "alias cb='colcon build --packages-select'" >> /home/${USERNAME}/.bashrc
+echo "alias ct='colcon test --packages-select'" >> /home/${USERNAME}/.bashrc

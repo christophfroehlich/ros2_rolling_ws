@@ -19,12 +19,25 @@
     },
     {
       "name": "Debug python executable",
-      "type": "python",
+      "type": "debugpy",
       "request": "launch",
-      "program": "install/rqt_joint_trajectory_controller/lib/rqt_joint_trajectory_controller/rqt_joint_trajectory_controller",
+      "python": "/usr/bin/python3",
+      "program": "/opt/ros/rolling/bin/ros2",
+      "args": ["run", "${input:package}", "${input:program}"],
       "console": "integratedTerminal",
       "justMyCode": false,
+      "env": {
+        "BASH_ENV": "${workspaceFolder}/install/setup.bash"
+      }
     },
+    {
+    "name": "Debug ROS2 python node",
+    "type": "debugpy",
+    "request": "launch",
+    "program": "${workspaceFolder}/src/${input:package}/${input:package}/${input:program}.py",
+    "console": "integratedTerminal",
+    "justMyCode": false
+  },
     // gdb launch of a ros executable
     {
       "name": "(gdb) Launch Node",
