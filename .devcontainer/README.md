@@ -114,3 +114,9 @@ test with:
 ```sh
 sudo docker run --rm --gpus all nvidia/cuda:11.0-base nvidia-smi
 ```
+
+## Claude Code
+
+`~/.claude` is stored in the named Docker volume `claude-home` (see `mounts` in [devcontainer.json](devcontainer.json)), so the Claude Code login, memory and installed plugins survive container rebuilds. Remove it with `docker volume rm claude-home` to start fresh.
+
+The plugins used in this workspace (`ponytail`, `superpowers`) are declared in [.claude/settings.json](../.claude/settings.json); Claude Code offers to install them when the workspace is opened and trusted.
