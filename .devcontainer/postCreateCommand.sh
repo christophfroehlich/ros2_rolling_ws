@@ -2,6 +2,8 @@
 set -xe
 # user was not created in docker file yet
 USERNAME=${USERNAME:-"vscode"}
+# the claude-home volume is created root-owned on first use
+sudo chown -R $USERNAME:$USERNAME /home/$USERNAME/.claude
 sudo addgroup kvm \
   && sudo usermod -aG video ${USERNAME} \
   && sudo usermod -aG 1000 ${USERNAME} \
