@@ -50,7 +50,11 @@
   // Use 'forwardPorts' to make a list of ports inside the container available locally.
   // "forwardPorts": [],
   // Uncomment to use the Docker CLI from inside the container. See https://aka.ms/vscode-remote/samples/docker-in-docker.
-  // "mounts": [ "source=/var/run/docker.sock,target=/var/run/docker.sock,type=bind" ],
+  // "source=/var/run/docker.sock,target=/var/run/docker.sock,type=bind"
+  "mounts": [
+    // persist Claude Code login, memory and plugins across container rebuilds
+    "source=claude-home,target=/home/vscode/.claude,type=volume"
+  ],
   // https://docs.docker.com/engine/reference/commandline/run/
   "runArgs": [
     // nvidia begin
