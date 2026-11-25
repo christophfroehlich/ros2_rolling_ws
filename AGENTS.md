@@ -49,3 +49,11 @@
   ```
 - Apply this after sourcing ROS (`source /opt/ros/rolling/setup.bash` or `source install.bash`)
   and in every new shell; `bash` tool calls do not persist environment changes.
+
+## Pull requests in ros-controls
+
+- After opening a PR in a `ros-controls` repository on GitHub, and after every push to one,
+  always request a Copilot review:
+  ```bash
+  gh pr edit <number> -R ros-controls/<repo> --add-reviewer @copilot
+  ```
