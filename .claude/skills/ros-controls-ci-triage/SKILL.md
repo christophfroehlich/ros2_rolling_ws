@@ -18,12 +18,12 @@ gh project item-list 9 --owner ros-controls --limit 500 --format json \
   -q '.items[]|select(.status=="Release" or .status=="Sync")|"\(.status) | \(.release) | \(.content.url) | \(.content.title)"'
 ```
 
-For each item, work out the distro from the issue (auto issue title `<distro>/<stage>`, or the issue body) and check whether the needed version (`Release` field, `<package> <version>`) is in the binaries yet. `Release` means the **testing** repo, `Sync` means the **main** repo. The Debian package name is `ros-<distro>-<package with _ replaced by ->`.
+For each item, work out the distro from the issue (auto issue title `<distro>/<stage>`, or the issue body; for a PR its base branch) and check whether the needed version (`Release` field, `<package> <version>`) is in the binaries yet. A `<distro>: ` prefix in the `Release` field overrides that distro: e.g. a jazzy backport PR with `rolling: ros2_controllers 6.10.0` waits until 6.10.0 is in rolling, to get feedback before backporting. Once that is available, don't close or merge anything; just report that the backport is unblocked. `Release` means the **testing** repo, `Sync` means the **main** repo. The Debian package name is `ros-<distro>-<package with _ replaced by ->`.
 
 | Ubuntu | distros |
 |---|---|
-| resolute | lyrical |
-| noble | jazzy, kilted, rolling |
+| resolute | lyrical, rolling |
+| noble | jazzy, kilted |
 | jammy | humble |
 
 ```bash
