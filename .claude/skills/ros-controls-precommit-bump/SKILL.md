@@ -30,7 +30,7 @@ SHA=$(gh pr view $N -R $R --json headRefOid -q .headRefOid)
 .claude/skills/ros-controls-precommit-bump/scripts/only_precommit.sh $R $SHA approve
 ```
 
-The script approves the `pull_request` run whose workflow name contains `Pre-Commit` (for example `Rolling - Pre-Commit` or `Pre-Commit - Rolling`), or is exactly `Format` (gz_ros2_control). It cancels any other run that was somehow started, and prints `PRECOMMIT <run id>` as its last line. `PRECOMMIT none` means the repo has no such workflow. `APPROVE-FAILED` means the approval was refused. In both cases, skip the repo and report it. Don't approve the other runs to work around it.
+The script approves the `pull_request` run whose workflow name contains `pre-commit` in any case (for example `Rolling - Pre-Commit`, `Pre-Commit - Rolling` or `Pre-commit` in ros2_control_ci), or is exactly `Format` (gz_ros2_control). It cancels any other run that was somehow started, and prints `PRECOMMIT <run id>` as its last line. `PRECOMMIT none` means the repo has no such workflow. `APPROVE-FAILED` means the approval was refused. In both cases, skip the repo and report it. Don't approve the other runs to work around it.
 
 ## 3. Add the backport label (gz_ros2_control: the backport command)
 
