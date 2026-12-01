@@ -57,3 +57,11 @@ If you are unsure of something, convey earlier before exploring the idea
 - Always commit the changes into multiple meaninful minor commits rather than a single commit with huge number of changes.
 - If there is a pre-commit configuration in the repo, make sure it passes before you commit the changes.
 - Make sure you always commit with single line commit message description.
+
+## 7. Copilot Review Comments
+
+When asked to handle (or check) Copilot review comments on a PR, do the whole loop without asking for confirmation: verify each comment against the code, write failing tests, fix, run tests and pre-commit, and commit locally. Push back in the review thread on comments that are wrong.
+
+- Only ask before pushing.
+- After the push, reply to each review thread (naming the fix commit and covering test) and re-request the Copilot review.
+
