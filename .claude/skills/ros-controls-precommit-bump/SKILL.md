@@ -30,9 +30,9 @@ SHA=$(gh pr view $N -R $R --json headRefOid -q .headRefOid)
 .claude/skills/ros-controls-precommit-bump/scripts/only_precommit.sh $R $SHA approve
 ```
 
-The script approves the `pull_request` run whose workflow name contains `Pre-Commit` (for example `Rolling - Pre-Commit` or `Pre-Commit - Rolling`). It cancels any other run that was somehow started, and prints `PRECOMMIT <run id>` as its last line. `PRECOMMIT none` means the repo has no such workflow. `APPROVE-FAILED` means the approval was refused. In both cases, skip the repo and report it. Don't approve the other runs to work around it.
+The script approves the `pull_request` run whose workflow name contains `Pre-Commit` (for example `Rolling - Pre-Commit` or `Pre-Commit - Rolling`), or is exactly `Format` (gz_ros2_control). It cancels any other run that was somehow started, and prints `PRECOMMIT <run id>` as its last line. `PRECOMMIT none` means the repo has no such workflow. `APPROVE-FAILED` means the approval was refused. In both cases, skip the repo and report it. Don't approve the other runs to work around it.
 
-## 3. Add the backport label
+## 3. Add the backport label (gz_ros2_control: the backport command)
 
 Mergify (`.github/mergify.yml`) opens a backport PR for each `backport-<distro>` label when the PR is merged. Pre-commit bumps go to jazzy only. Don't backport them to humble anymore, even though the label and mergify rule still exist. Add `backport-jazzy` only if the repo has a `jazzy` branch:
 
@@ -41,6 +41,14 @@ gh api repos/$R/branches/jazzy >/dev/null 2>&1 && gh pr edit $N -R $R --add-labe
 ```
 
 If the label doesn't exist in the repo, report it rather than create it.
+
+**gz_ros2_control** has no backport labels and no `mergify.yml`. Instead, comment the Mergify command on the PR. Mergify runs the backport once the PR is merged, opening one PR for each of jazzy, kilted and lyrical:
+
+```bash
+gh pr comment $N -R ros-controls/gz_ros2_control --body "@mergifyio backport jazzy kilted lyrical"
+```
+
+In step 5, handle all three backport PRs (`mergify/bp/{jazzy,kilted,lyrical}/pr-$N`) the same way.
 
 ## 4. Wait for pre-commit, then merge
 

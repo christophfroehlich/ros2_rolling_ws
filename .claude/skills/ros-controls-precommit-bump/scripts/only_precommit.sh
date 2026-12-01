@@ -10,7 +10,8 @@ pc=none
 while IFS=$'\t' read -r id ev st wf; do
   # only pull_request runs; pull_request_target runs (Reviewer lottery) are cheap and not ours to cancel
   [ "$ev" = pull_request ] || continue
-  if [[ "$wf" == *Pre-Commit* ]]; then
+  # gz_ros2_control names its pre-commit workflow "Format"
+  if [[ "$wf" == *Pre-Commit* || "$wf" == Format ]]; then
     pc=$id
     if [ "$MODE" = approve ] && [ "$st" = completed/action_required ]; then
       gh api -X POST "repos/$R/actions/runs/$id/approve" >/dev/null && echo "approved $id $wf" || { echo "APPROVE-FAILED $id $wf"; exit 1; }
