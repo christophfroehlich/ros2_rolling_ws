@@ -65,3 +65,10 @@ When asked to handle (or check) Copilot review comments on a PR, do the whole lo
 - Only ask before pushing.
 - After the push, reply to each review thread (naming the fix commit and covering test) and re-request the Copilot review.
 
+## 8. After Opening a PR
+
+After opening a PR in a ros-controls repo, request a Copilot review (`gh pr edit <PR> --add-reviewer "@copilot"`) without asking.
+
+- Copilot never submits an `APPROVED` review, only `COMMENTED`. Treat it as approved when its review has no comments that require a change. Otherwise handle the comments as described in section 7.
+- Once Copilot approved and all CI checks pass, add the PR to the org project board "Review triage" (`gh project item-add 13 --owner ros-controls --url <PR URL>`) and set its Status to "Needs 2nd review".
+- If CI fails, triage the failure first (known flakes from memory are non-blocking) and report to the user instead of moving the PR on the board.
