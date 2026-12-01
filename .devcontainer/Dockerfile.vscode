@@ -9,20 +9,25 @@ RUN \
   set -x && \
   apt-get update -y -qq && \
   apt-get -y install --no-install-recommends \
-  clang clang-format \
+  clang clang-format clang-tidy \
   git-lfs \
   libdw-dev \ 
   libelf-dev \ 
+  libexpected-dev \
+  libglfw3-dev \
+  librange-v3-dev \
   liburdfdom-tools \
   npm \
   python3-bloom \
   python3-catkin-pkg \
   python3-jinja2 \
+  python3-graphviz \
   python3-pip \
   python3-pygraphviz \
   python3-rospkg \
   python3-rosinstall-generator \
   python3-ros-buildfarm \
+  python3-venv \
   ros2-testing-apt-source \
   && \
   git lfs install --system && \
@@ -37,6 +42,7 @@ RUN \
   apt-get -y install --no-install-recommends \
   ros-$ROS_DISTRO-ackermann-msgs \
   ros-$ROS_DISTRO-ament-cmake-google-benchmark \
+  ros-$ROS_DISTRO-ament-cmake-vendor-package \
   ros-$ROS_DISTRO-angles \
   ros-$ROS_DISTRO-backward-ros\
   ros-$ROS_DISTRO-camera-info-manager \
@@ -44,7 +50,10 @@ RUN \
   ros-$ROS_DISTRO-example-interfaces \
   ros-$ROS_DISTRO-filters \
   ros-$ROS_DISTRO-joint-state-publisher-gui \
+  ros-$ROS_DISTRO-libstatistics-collector \
+  ros-$ROS_DISTRO-mujoco-vendor \
   ros-$ROS_DISTRO-pal-statistics \
+  ros-$ROS_DISTRO-pinocchio \
   ros-$ROS_DISTRO-plotjuggler-msgs \
   # ros-$ROS_DISTRO-plotjuggler-ros \
   ros-$ROS_DISTRO-python-qt-binding \
@@ -65,8 +74,12 @@ RUN \
   ros-$ROS_DISTRO-rviz2 \
   ros-$ROS_DISTRO-sdformat-urdf \
   ros-$ROS_DISTRO-test-msgs \
+  ros-$ROS_DISTRO-tinyxml2-vendor \
+  ros-$ROS_DISTRO-topic-tools \
   ros-$ROS_DISTRO-ur-client-library \
   ros-$ROS_DISTRO-ur-msgs \
+  ros-$ROS_DISTRO-urdf-test \
+  ros-$ROS_DISTRO-urdfdom-py \
   ros-$ROS_DISTRO-xacro \
   && \
   : "remove cache" && \
